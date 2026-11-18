@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "161787865568",
+    "project_id": "hyrox-simulator-m48vyv",
+    "storage_bucket": "hyrox-simulator-m48vyv.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:161787865568:android:4a75bfd288cbc6cd072385",
+        "android_client_info": {
+          "package_name": "com.jdsz.hyroxsimulator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYddTFgPKBy3kVvKtue3WZgwc2nCerFgA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
