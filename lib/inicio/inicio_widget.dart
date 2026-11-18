@@ -210,8 +210,8 @@ class _InicioWidgetState extends State<InicioWidget> {
                                       child: StreamBuilder<List<EventoRecord>>(
                                         stream: queryEventoRecord(
                                           queryBuilder: (eventoRecord) =>
-                                              eventoRecord
-                                                  .orderBy('dia_evento'),
+                                              eventoRecord.orderBy('dia_evento',
+                                                  descending: true),
                                           singleRecord: true,
                                         ),
                                         builder: (context, snapshot) {
@@ -243,12 +243,33 @@ class _InicioWidgetState extends State<InicioWidget> {
                                                       .first
                                                   : null;
 
-                                          return wrapWithModel(
-                                            model: _model.eventoFilaModel,
-                                            updateCallback: () =>
-                                                safeSetState(() {}),
-                                            child: EventoFilaWidget(
-                                              eventoDoc: _model.proximo,
+                                          return InkWell(
+                                            splashColor: Colors.transparent,
+                                            focusColor: Colors.transparent,
+                                            hoverColor: Colors.transparent,
+                                            highlightColor: Colors.transparent,
+                                            onTap: () async {
+                                              context.pushNamed(
+                                                DetalleEventoWidget.routeName,
+                                                queryParameters: {
+                                                  'eventoDoc': serializeParam(
+                                                    eventoFilaEventoRecord,
+                                                    ParamType.Document,
+                                                  ),
+                                                }.withoutNulls,
+                                                extra: <String, dynamic>{
+                                                  'eventoDoc':
+                                                      eventoFilaEventoRecord,
+                                                },
+                                              );
+                                            },
+                                            child: wrapWithModel(
+                                              model: _model.eventoFilaModel,
+                                              updateCallback: () =>
+                                                  safeSetState(() {}),
+                                              child: EventoFilaWidget(
+                                                eventoDoc: _model.proximo,
+                                              ),
                                             ),
                                           );
                                         },

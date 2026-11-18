@@ -128,10 +128,13 @@ class _ProductoFilaWidgetState extends State<ProductoFilaWidget> {
                       ),
                     ),
                     Text(
-                      '₡${formatNumber(
-                        widget.productoDoc?.precio,
-                        formatType: FormatType.decimal,
-                      )}',
+                      valueOrDefault<String>(
+                        '₡${formatNumber(
+                          widget.productoDoc?.precio,
+                          formatType: FormatType.decimal,
+                        )}',
+                        '0',
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.inter(
                               fontWeight: FontWeight.w800,

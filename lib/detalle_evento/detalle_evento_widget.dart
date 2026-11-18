@@ -119,7 +119,10 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                     textBaseline: TextBaseline.alphabetic,
                     children: [
                       Text(
-                        widget.eventoDoc!.lugar,
+                        valueOrDefault<String>(
+                          widget.eventoDoc?.lugar,
+                          'Lugar',
+                        ),
                         style:
                             FlutterFlowTheme.of(context).headlineSmall.override(
                                   font: GoogleFonts.interTight(
@@ -155,7 +158,7 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                           ),
                           Text(
                             dateTimeFormat(
-                                "dd/MM/yyyy", widget.eventoDoc!.diaEvento!),
+                                "MMMMEEEEd", widget.eventoDoc!.diaEvento!),
                             style:
                                 FlutterFlowTheme.of(context).appBody.override(
                                       font: GoogleFonts.inter(
@@ -180,7 +183,7 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                           ),
                           Text(
                             dateTimeFormat(
-                                "HH:mm", widget.eventoDoc!.horario!),
+                                "M/d h:mm a", widget.eventoDoc!.horario!),
                             style:
                                 FlutterFlowTheme.of(context).appBody.override(
                                       font: GoogleFonts.inter(
@@ -232,7 +235,10 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                                 ),
                       ),
                       Text(
-                        widget.eventoDoc!.descripcion,
+                        valueOrDefault<String>(
+                          widget.eventoDoc?.descripcion,
+                          'Descripción',
+                        ),
                         style: FlutterFlowTheme.of(context).appBody.override(
                               font: GoogleFonts.inter(
                                 fontWeight: FontWeight.w500,
