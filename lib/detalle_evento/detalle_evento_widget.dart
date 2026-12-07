@@ -214,7 +214,7 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                     textBaseline: TextBaseline.alphabetic,
                     children: [
                       Text(
-                        'Detalles',
+                        'Detalles:',
                         style:
                             FlutterFlowTheme.of(context).titleMedium.override(
                                   font: GoogleFonts.interTight(
@@ -258,28 +258,6 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                       ),
                     ].divide(SizedBox(height: 8.0)),
                   ),
-                  if (_model.inscrito ?? true)
-                    Text(
-                      'Ya estás inscrito en este evento',
-                      style: FlutterFlowTheme.of(context).titleSmall.override(
-                            font: GoogleFonts.interTight(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .fontStyle,
-                            ),
-                            color: FlutterFlowTheme.of(context).accent1,
-                            letterSpacing: 0.0,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .fontStyle,
-                          ),
-                    ),
                   if (!_model.inscrito!)
                     FFButtonWidget(
                       onPressed: _model.guardando!
