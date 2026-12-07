@@ -47,6 +47,8 @@ class _TiendaWidgetState extends State<TiendaWidget> {
       _model.cargado = true;
       safeSetState(() {});
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

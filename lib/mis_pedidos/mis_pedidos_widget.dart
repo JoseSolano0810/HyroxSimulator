@@ -29,6 +29,8 @@ class _MisPedidosWidgetState extends State<MisPedidosWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => MisPedidosModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

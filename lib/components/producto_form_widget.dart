@@ -47,6 +47,7 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
     _model.txtImagenProductoFocusNode ??= FocusNode();
 
     _model.switchDisponibleValue = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

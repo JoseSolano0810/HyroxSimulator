@@ -26,6 +26,8 @@ class _BienvenidosWidgetState extends State<BienvenidosWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => BienvenidosModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

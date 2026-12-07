@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
-import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -31,28 +30,28 @@ class EventosRegistroRecord extends FirestoreRecord {
   String get nombreCompetidor => _nombreCompetidor ?? '';
   bool hasNombreCompetidor() => _nombreCompetidor != null;
 
-  // "categoria_ref" field.
-  DocumentReference? _categoriaRef;
-  DocumentReference? get categoriaRef => _categoriaRef;
-  bool hasCategoriaRef() => _categoriaRef != null;
-
   // "rango_edad" field.
   String? _rangoEdad;
   String get rangoEdad => _rangoEdad ?? '';
   bool hasRangoEdad() => _rangoEdad != null;
 
-  // "integrantes" field.
-  List<DocumentReference>? _integrantes;
-  List<DocumentReference> get integrantes => _integrantes ?? const [];
-  bool hasIntegrantes() => _integrantes != null;
+  // "nombre_pareja" field.
+  String? _nombrePareja;
+  String get nombrePareja => _nombrePareja ?? '';
+  bool hasNombrePareja() => _nombrePareja != null;
+
+  // "categoria" field.
+  String? _categoria;
+  String get categoria => _categoria ?? '';
+  bool hasCategoria() => _categoria != null;
 
   void _initializeFields() {
     _eventoRef = snapshotData['evento_ref'] as DocumentReference?;
     _usuarioRef = snapshotData['usuario_ref'] as DocumentReference?;
     _nombreCompetidor = snapshotData['nombre_competidor'] as String?;
-    _categoriaRef = snapshotData['categoria_ref'] as DocumentReference?;
     _rangoEdad = snapshotData['rango_edad'] as String?;
-    _integrantes = getDataList(snapshotData['integrantes']);
+    _nombrePareja = snapshotData['nombre_pareja'] as String?;
+    _categoria = snapshotData['categoria'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -92,16 +91,18 @@ Map<String, dynamic> createEventosRegistroRecordData({
   DocumentReference? eventoRef,
   DocumentReference? usuarioRef,
   String? nombreCompetidor,
-  DocumentReference? categoriaRef,
   String? rangoEdad,
+  String? nombrePareja,
+  String? categoria,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'evento_ref': eventoRef,
       'usuario_ref': usuarioRef,
       'nombre_competidor': nombreCompetidor,
-      'categoria_ref': categoriaRef,
       'rango_edad': rangoEdad,
+      'nombre_pareja': nombrePareja,
+      'categoria': categoria,
     }.withoutNulls,
   );
 
@@ -114,13 +115,12 @@ class EventosRegistroRecordDocumentEquality
 
   @override
   bool equals(EventosRegistroRecord? e1, EventosRegistroRecord? e2) {
-    const listEquality = ListEquality();
     return e1?.eventoRef == e2?.eventoRef &&
         e1?.usuarioRef == e2?.usuarioRef &&
         e1?.nombreCompetidor == e2?.nombreCompetidor &&
-        e1?.categoriaRef == e2?.categoriaRef &&
         e1?.rangoEdad == e2?.rangoEdad &&
-        listEquality.equals(e1?.integrantes, e2?.integrantes);
+        e1?.nombrePareja == e2?.nombrePareja &&
+        e1?.categoria == e2?.categoria;
   }
 
   @override
@@ -128,9 +128,9 @@ class EventosRegistroRecordDocumentEquality
         e?.eventoRef,
         e?.usuarioRef,
         e?.nombreCompetidor,
-        e?.categoriaRef,
         e?.rangoEdad,
-        const ListEquality().hash(e?.integrantes)
+        e?.nombrePareja,
+        e?.categoria
       ]);
 
   @override

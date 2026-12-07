@@ -53,6 +53,8 @@ class _EventoFormWidgetState extends State<EventoFormWidget> {
     _model.descripcionInputTextController ??=
         TextEditingController(text: widget.eventoDoc?.descripcion);
     _model.descripcionInputFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

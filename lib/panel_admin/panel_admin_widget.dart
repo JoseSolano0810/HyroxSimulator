@@ -29,6 +29,8 @@ class _PanelAdminWidgetState extends State<PanelAdminWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => PanelAdminModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

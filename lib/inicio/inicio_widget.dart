@@ -55,6 +55,8 @@ class _InicioWidgetState extends State<InicioWidget> {
         safeSetState(() {});
       }
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -514,7 +516,7 @@ class _InicioWidgetState extends State<InicioWidget> {
                         ),
                         Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              15.0, 0.0, 0.0, 0.0),
+                              15.0, 0.0, 0.0, 10.0),
                           child: Icon(
                             Icons.info_outlined,
                             color: FlutterFlowTheme.of(context).primaryText,

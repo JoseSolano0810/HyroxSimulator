@@ -44,6 +44,8 @@ class _PagoWebViewWidgetState extends State<PagoWebViewWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => PagoWebViewModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

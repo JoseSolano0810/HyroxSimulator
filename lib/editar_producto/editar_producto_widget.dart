@@ -31,6 +31,8 @@ class _EditarProductoWidgetState extends State<EditarProductoWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => EditarProductoModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

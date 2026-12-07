@@ -32,6 +32,8 @@ class _ProductoFilaWidgetState extends State<ProductoFilaWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ProductoFilaModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

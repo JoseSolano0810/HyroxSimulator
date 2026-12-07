@@ -1,1 +1,1 @@
-export '/custom_code/functions/edad_en_fecha.dart';
+export '/custom_code/functions/calcular_rango_edad.dart';

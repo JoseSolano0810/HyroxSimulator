@@ -7,7 +7,6 @@ import 'schema/util/firestore_util.dart';
 
 import 'schema/users_record.dart';
 import 'schema/evento_record.dart';
-import 'schema/categoria_record.dart';
 import 'schema/eventos_registro_record.dart';
 import 'schema/workouts_record.dart';
 import 'schema/producto_record.dart';
@@ -23,7 +22,6 @@ export 'schema/util/schema_util.dart';
 
 export 'schema/users_record.dart';
 export 'schema/evento_record.dart';
-export 'schema/categoria_record.dart';
 export 'schema/eventos_registro_record.dart';
 export 'schema/workouts_record.dart';
 export 'schema/producto_record.dart';
@@ -99,43 +97,6 @@ Future<List<EventoRecord>> queryEventoRecordOnce({
     queryCollectionOnce(
       EventoRecord.collection,
       EventoRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query CategoriaRecords (as a Stream and as a Future).
-Future<int> queryCategoriaRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      CategoriaRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<CategoriaRecord>> queryCategoriaRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      CategoriaRecord.collection,
-      CategoriaRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<CategoriaRecord>> queryCategoriaRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      CategoriaRecord.collection,
-      CategoriaRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

@@ -33,6 +33,8 @@ class _EditarEventoWidgetState extends State<EditarEventoWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => EditarEventoModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

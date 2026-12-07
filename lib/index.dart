@@ -13,3 +13,5 @@ export '/eventos_lista/eventos_lista_widget.dart' show EventosListaWidget;
 export '/panel_admin/panel_admin_widget.dart' show PanelAdminWidget;
 export '/inicio/inicio_widget.dart' show InicioWidget;
 export '/pago_web_view/pago_web_view_widget.dart' show PagoWebViewWidget;
+export '/inscripcion_evento/inscripcion_evento_widget.dart'
+    show InscripcionEventoWidget;

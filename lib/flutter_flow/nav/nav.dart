@@ -221,6 +221,20 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               ParamType.double,
             ),
           ),
+        ),
+        FFRoute(
+          name: InscripcionEventoWidget.routeName,
+          path: InscripcionEventoWidget.routePath,
+          requireAuth: true,
+          asyncParams: {
+            'eventoDoc': getDoc(['evento'], EventoRecord.fromSnapshot),
+          },
+          builder: (context, params) => InscripcionEventoWidget(
+            eventoDoc: params.getParam(
+              'eventoDoc',
+              ParamType.Document,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

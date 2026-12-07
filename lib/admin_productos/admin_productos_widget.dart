@@ -39,6 +39,8 @@ class _AdminProductosWidgetState extends State<AdminProductosWidget>
       length: 2,
       initialIndex: 0,
     )..addListener(() => safeSetState(() {}));
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

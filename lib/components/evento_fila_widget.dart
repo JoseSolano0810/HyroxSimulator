@@ -33,6 +33,8 @@ class _EventoFilaWidgetState extends State<EventoFilaWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => EventoFilaModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

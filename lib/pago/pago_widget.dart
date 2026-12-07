@@ -38,6 +38,8 @@ class _PagoWidgetState extends State<PagoWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => PagoModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
