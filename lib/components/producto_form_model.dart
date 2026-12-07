@@ -10,16 +10,16 @@ class ProductoFormModel extends FlutterFlowModel<ProductoFormWidget> {
   TextEditingController? txtNombreProductoTextController;
   String? Function(BuildContext, String?)?
       txtNombreProductoTextControllerValidator;
-  // State field(s) for txtDescripcionProducto widget.
-  FocusNode? txtDescripcionProductoFocusNode;
-  TextEditingController? txtDescripcionProductoTextController;
-  String? Function(BuildContext, String?)?
-      txtDescripcionProductoTextControllerValidator;
   // State field(s) for txtPrecioProducto widget.
   FocusNode? txtPrecioProductoFocusNode;
   TextEditingController? txtPrecioProductoTextController;
   String? Function(BuildContext, String?)?
       txtPrecioProductoTextControllerValidator;
+  // State field(s) for txtDescripcionProducto widget.
+  FocusNode? txtDescripcionProductoFocusNode;
+  TextEditingController? txtDescripcionProductoTextController;
+  String? Function(BuildContext, String?)?
+      txtDescripcionProductoTextControllerValidator;
   // State field(s) for txtImagenProducto widget.
   FocusNode? txtImagenProductoFocusNode;
   TextEditingController? txtImagenProductoTextController;
@@ -36,11 +36,11 @@ class ProductoFormModel extends FlutterFlowModel<ProductoFormWidget> {
     txtNombreProductoFocusNode?.dispose();
     txtNombreProductoTextController?.dispose();
 
-    txtDescripcionProductoFocusNode?.dispose();
-    txtDescripcionProductoTextController?.dispose();
-
     txtPrecioProductoFocusNode?.dispose();
     txtPrecioProductoTextController?.dispose();
+
+    txtDescripcionProductoFocusNode?.dispose();
+    txtDescripcionProductoTextController?.dispose();
 
     txtImagenProductoFocusNode?.dispose();
     txtImagenProductoTextController?.dispose();

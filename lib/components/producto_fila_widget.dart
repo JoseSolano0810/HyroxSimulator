@@ -129,10 +129,10 @@ class _ProductoFilaWidgetState extends State<ProductoFilaWidget> {
                     ),
                     Text(
                       valueOrDefault<String>(
-                        '₡${formatNumber(
+                        '${formatNumber(
                           widget.productoDoc?.precio,
                           formatType: FormatType.decimal,
-                        )}',
+                        )}\$',
                         '0',
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(

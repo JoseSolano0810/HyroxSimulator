@@ -9,6 +9,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'detalle_evento_model.dart';
 export 'detalle_evento_model.dart';
 
@@ -294,18 +295,20 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                                 await showDialog(
                                   context: context,
                                   builder: (alertDialogContext) {
-                                    return AlertDialog(
-                                      title:
-                                          Text('Falta tu fecha de nacimiento'),
-                                      content: Text(
-                                          'Pide a un administrador que la registre para poder inscribirte.'),
-                                      actions: [
-                                        TextButton(
-                                          onPressed: () =>
-                                              Navigator.pop(alertDialogContext),
-                                          child: Text('Entendido'),
-                                        ),
-                                      ],
+                                    return WebViewAware(
+                                      child: AlertDialog(
+                                        title: Text(
+                                            'Falta tu fecha de nacimiento'),
+                                        content: Text(
+                                            'Pide a un administrador que la registre para poder inscribirte.'),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () => Navigator.pop(
+                                                alertDialogContext),
+                                            child: Text('Entendido'),
+                                          ),
+                                        ],
+                                      ),
                                     );
                                   },
                                 );
@@ -330,17 +333,19 @@ class _DetalleEventoWidgetState extends State<DetalleEventoWidget> {
                                   await showDialog(
                                     context: context,
                                     builder: (alertDialogContext) {
-                                      return AlertDialog(
-                                        title: Text('Sin categoría de edad'),
-                                        content: Text(
-                                            'Tu edad en la fecha del evento no entra en ningún rango disponible.'),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () => Navigator.pop(
-                                                alertDialogContext),
-                                            child: Text('Entendido'),
-                                          ),
-                                        ],
+                                      return WebViewAware(
+                                        child: AlertDialog(
+                                          title: Text('Sin categoría de edad'),
+                                          content: Text(
+                                              'Tu edad en la fecha del evento no entra en ningún rango disponible.'),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.pop(
+                                                  alertDialogContext),
+                                              child: Text('Entendido'),
+                                            ),
+                                          ],
+                                        ),
                                       );
                                     },
                                   );

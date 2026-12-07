@@ -50,6 +50,9 @@ class _LoginWidgetState extends State<LoginWidget>
     _model.emailAddressCreateTextController ??= TextEditingController();
     _model.emailAddressCreateFocusNode ??= FocusNode();
 
+    _model.nameCreateTextController ??= TextEditingController();
+    _model.nameCreateFocusNode ??= FocusNode();
+
     _model.passwordCreateTextController ??= TextEditingController();
     _model.passwordCreateFocusNode ??= FocusNode();
 
@@ -519,10 +522,17 @@ class _LoginWidgetState extends State<LoginWidget>
                                                           EdgeInsets.all(24.0),
                                                       suffixIcon: InkWell(
                                                         onTap: () async {
-                                                          safeSetState(() => _model
-                                                                  .passwordVisibility =
-                                                              !_model
-                                                                  .passwordVisibility);
+                                                          await ffTogglePasswordVisibility(
+                                                            _model
+                                                                .passwordFocusNode,
+                                                            _model
+                                                                .passwordTextController,
+                                                            () => safeSetState(
+                                                                () => _model
+                                                                        .passwordVisibility =
+                                                                    !_model
+                                                                        .passwordVisibility),
+                                                          );
                                                         },
                                                         focusNode: _model
                                                             .passwordPasswordVisibilityFocusNode
@@ -865,7 +875,7 @@ class _LoginWidgetState extends State<LoginWidget>
                                               Padding(
                                                 padding: EdgeInsetsDirectional
                                                     .fromSTEB(
-                                                        0.0, 0.0, 0.0, 16.0),
+                                                        0.0, 0.0, 0.0, 10.0),
                                                 child: Container(
                                                   width: double.infinity,
                                                   child: TextFormField(
@@ -993,6 +1003,135 @@ class _LoginWidgetState extends State<LoginWidget>
                                                   ),
                                                 ),
                                               ),
+                                              Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        0.0, 0.0, 0.0, 10.0),
+                                                child: Container(
+                                                  width: double.infinity,
+                                                  child: TextFormField(
+                                                    controller: _model
+                                                        .nameCreateTextController,
+                                                    focusNode: _model
+                                                        .nameCreateFocusNode,
+                                                    autofocus: false,
+                                                    autofillHints: [
+                                                      AutofillHints.password
+                                                    ],
+                                                    obscureText: false,
+                                                    decoration: InputDecoration(
+                                                      labelText: 'Nombre',
+                                                      labelStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .plusJakartaSans(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: Color(
+                                                                    0xFF57636C),
+                                                                fontSize: 14.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                      enabledBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide: BorderSide(
+                                                          color:
+                                                              Color(0xFFE0E3E7),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(40.0),
+                                                      ),
+                                                      focusedBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide: BorderSide(
+                                                          color:
+                                                              Color(0xFF4B39EF),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(40.0),
+                                                      ),
+                                                      errorBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide: BorderSide(
+                                                          color:
+                                                              Color(0xFFFF5963),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(40.0),
+                                                      ),
+                                                      focusedErrorBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide: BorderSide(
+                                                          color:
+                                                              Color(0xFFFF5963),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(40.0),
+                                                      ),
+                                                      filled: true,
+                                                      fillColor: Colors.white,
+                                                      contentPadding:
+                                                          EdgeInsets.all(24.0),
+                                                    ),
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .plusJakartaSans(
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0xFF101213),
+                                                          fontSize: 14.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    cursorColor:
+                                                        Color(0xFF4B39EF),
+                                                    validator: _model
+                                                        .nameCreateTextControllerValidator
+                                                        .asValidator(context),
+                                                  ),
+                                                ),
+                                              ),
                                               Container(
                                                 width: double.infinity,
                                                 child: TextFormField(
@@ -1084,10 +1223,16 @@ class _LoginWidgetState extends State<LoginWidget>
                                                         EdgeInsets.all(24.0),
                                                     suffixIcon: InkWell(
                                                       onTap: () async {
-                                                        safeSetState(() => _model
-                                                                .passwordCreateVisibility =
-                                                            !_model
-                                                                .passwordCreateVisibility);
+                                                        await ffTogglePasswordVisibility(
+                                                          _model
+                                                              .passwordCreateFocusNode,
+                                                          _model
+                                                              .passwordCreateTextController,
+                                                          () => safeSetState(() =>
+                                                              _model.passwordCreateVisibility =
+                                                                  !_model
+                                                                      .passwordCreateVisibility),
+                                                        );
                                                       },
                                                       focusNode: _model
                                                           .passwordCreatePasswordVisibilityFocusNode
@@ -1236,10 +1381,17 @@ class _LoginWidgetState extends State<LoginWidget>
                                                           EdgeInsets.all(24.0),
                                                       suffixIcon: InkWell(
                                                         onTap: () async {
-                                                          safeSetState(() => _model
-                                                                  .passwordConfirmVisibility =
-                                                              !_model
-                                                                  .passwordConfirmVisibility);
+                                                          await ffTogglePasswordVisibility(
+                                                            _model
+                                                                .passwordConfirmFocusNode,
+                                                            _model
+                                                                .passwordConfirmTextController,
+                                                            () => safeSetState(
+                                                                () => _model
+                                                                        .passwordConfirmVisibility =
+                                                                    !_model
+                                                                        .passwordConfirmVisibility),
+                                                          );
                                                         },
                                                         focusNode: _model
                                                             .passwordConfirmPasswordVisibilityFocusNode
@@ -1461,7 +1613,7 @@ class _LoginWidgetState extends State<LoginWidget>
                                                         GoRouter.of(context)
                                                             .prepareAuthEvent();
                                                         if (_model
-                                                                .passwordCreateTextController
+                                                                .nameCreateTextController
                                                                 .text !=
                                                             _model
                                                                 .passwordConfirmTextController
@@ -1486,7 +1638,7 @@ class _LoginWidgetState extends State<LoginWidget>
                                                               .emailAddressCreateTextController
                                                               .text,
                                                           _model
-                                                              .passwordCreateTextController
+                                                              .nameCreateTextController
                                                               .text,
                                                         );
                                                         if (user == null) {
@@ -1499,6 +1651,9 @@ class _LoginWidgetState extends State<LoginWidget>
                                                             .update(
                                                                 createUsersRecordData(
                                                               rol: 'Competidor',
+                                                              displayName: _model
+                                                                  .nameCreateTextController
+                                                                  .text,
                                                             ));
 
                                                         await currentUserReference!

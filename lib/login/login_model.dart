@@ -32,6 +32,10 @@ class LoginModel extends FlutterFlowModel<LoginWidget> {
   TextEditingController? emailAddressCreateTextController;
   String? Function(BuildContext, String?)?
       emailAddressCreateTextControllerValidator;
+  // State field(s) for name_create widget.
+  FocusNode? nameCreateFocusNode;
+  TextEditingController? nameCreateTextController;
+  String? Function(BuildContext, String?)? nameCreateTextControllerValidator;
   // State field(s) for password_Create widget.
   late FocusNode passwordCreatePasswordVisibilityFocusNode;
   FocusNode? passwordCreateFocusNode;
@@ -69,6 +73,9 @@ class LoginModel extends FlutterFlowModel<LoginWidget> {
     passwordPasswordVisibilityFocusNode.dispose();
     emailAddressCreateFocusNode?.dispose();
     emailAddressCreateTextController?.dispose();
+
+    nameCreateFocusNode?.dispose();
+    nameCreateTextController?.dispose();
 
     passwordCreateFocusNode?.dispose();
     passwordCreateTextController?.dispose();

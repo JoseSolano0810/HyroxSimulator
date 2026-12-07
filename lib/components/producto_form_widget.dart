@@ -34,23 +34,19 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
     super.initState();
     _model = createModel(context, () => ProductoFormModel());
 
-    _model.txtNombreProductoTextController ??=
-        TextEditingController(text: widget.productoDoc?.nombre);
+    _model.txtNombreProductoTextController ??= TextEditingController();
     _model.txtNombreProductoFocusNode ??= FocusNode();
 
-    _model.txtDescripcionProductoTextController ??=
-        TextEditingController(text: widget.productoDoc?.descripcion);
-    _model.txtDescripcionProductoFocusNode ??= FocusNode();
-
-    _model.txtPrecioProductoTextController ??=
-        TextEditingController(text: widget.productoDoc?.precio.toString());
+    _model.txtPrecioProductoTextController ??= TextEditingController();
     _model.txtPrecioProductoFocusNode ??= FocusNode();
 
-    _model.txtImagenProductoTextController ??=
-        TextEditingController(text: widget.productoDoc?.imagen);
+    _model.txtDescripcionProductoTextController ??= TextEditingController();
+    _model.txtDescripcionProductoFocusNode ??= FocusNode();
+
+    _model.txtImagenProductoTextController ??= TextEditingController();
     _model.txtImagenProductoFocusNode ??= FocusNode();
 
-    _model.switchDisponibleValue = widget.productoDoc!.disponible;
+    _model.switchDisponibleValue = false;
   }
 
   @override
@@ -148,9 +144,99 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                     fontStyle:
                         FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                   ),
+              maxLines: null,
               cursorColor: FlutterFlowTheme.of(context).primaryText,
               enableInteractiveSelection: true,
               validator: _model.txtNombreProductoTextControllerValidator
+                  .asValidator(context),
+            ),
+          ),
+          Container(
+            width: MediaQuery.sizeOf(context).width * 1.0,
+            child: TextFormField(
+              controller: _model.txtPrecioProductoTextController,
+              focusNode: _model.txtPrecioProductoFocusNode,
+              autofocus: false,
+              enabled: true,
+              obscureText: false,
+              decoration: InputDecoration(
+                isDense: true,
+                labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
+                      font: GoogleFonts.inter(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                      ),
+                      letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                    ),
+                hintText: 'Precio (\$)',
+                hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
+                      font: GoogleFonts.inter(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                      ),
+                      letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                    ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Color(0x00000000),
+                    width: 1.0,
+                  ),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Color(0x00000000),
+                    width: 1.0,
+                  ),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: FlutterFlowTheme.of(context).error,
+                    width: 1.0,
+                  ),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: FlutterFlowTheme.of(context).error,
+                    width: 1.0,
+                  ),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                filled: true,
+                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+              ),
+              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                    font: GoogleFonts.inter(
+                      fontWeight:
+                          FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                    ),
+                    letterSpacing: 0.0,
+                    fontWeight:
+                        FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                    fontStyle:
+                        FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                  ),
+              maxLines: null,
+              keyboardType: (FFKeyboardType.number).flutterValue,
+              cursorColor: FlutterFlowTheme.of(context).primaryText,
+              enableInteractiveSelection: true,
+              validator: _model.txtPrecioProductoTextControllerValidator
                   .asValidator(context),
             ),
           ),
@@ -235,99 +321,10 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                     fontStyle:
                         FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                   ),
-              maxLines: 3,
-              minLines: 0,
+              maxLines: null,
               cursorColor: FlutterFlowTheme.of(context).primaryText,
               enableInteractiveSelection: true,
               validator: _model.txtDescripcionProductoTextControllerValidator
-                  .asValidator(context),
-            ),
-          ),
-          Container(
-            width: MediaQuery.sizeOf(context).width * 1.0,
-            child: TextFormField(
-              controller: _model.txtPrecioProductoTextController,
-              focusNode: _model.txtPrecioProductoFocusNode,
-              autofocus: false,
-              enabled: true,
-              obscureText: false,
-              decoration: InputDecoration(
-                isDense: true,
-                labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
-                        fontWeight:
-                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                      ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                hintText: 'Precio (₡)',
-                hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
-                        fontWeight:
-                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                      ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedErrorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                filled: true,
-                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
-              ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    font: GoogleFonts.inter(
-                      fontWeight:
-                          FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                    ),
-                    letterSpacing: 0.0,
-                    fontWeight:
-                        FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                  ),
-              keyboardType: (FFKeyboardType.number).flutterValue,
-              cursorColor: FlutterFlowTheme.of(context).primaryText,
-              enableInteractiveSelection: true,
-              validator: _model.txtPrecioProductoTextControllerValidator
                   .asValidator(context),
             ),
           ),
@@ -412,6 +409,7 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                     fontStyle:
                         FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                   ),
+              maxLines: null,
               keyboardType: (FFKeyboardType.url).flutterValue,
               cursorColor: FlutterFlowTheme.of(context).primaryText,
               enableInteractiveSelection: true,
@@ -504,17 +502,10 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                     ),
                   );
                   safeSetState(() {
-                    _model.txtNombreProductoTextController?.text =
-                        widget.productoDoc!.nombre;
-
-                    _model.txtDescripcionProductoTextController?.text =
-                        widget.productoDoc!.descripcion;
-
-                    _model.txtPrecioProductoTextController?.text =
-                        widget.productoDoc!.precio.toString();
-
-                    _model.txtImagenProductoTextController?.text =
-                        widget.productoDoc!.imagen;
+                    _model.txtNombreProductoTextController?.clear();
+                    _model.txtDescripcionProductoTextController?.clear();
+                    _model.txtPrecioProductoTextController?.clear();
+                    _model.txtImagenProductoTextController?.clear();
                   });
                 }
               } else {

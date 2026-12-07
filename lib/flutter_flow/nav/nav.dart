@@ -86,20 +86,72 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               appStateNotifier.loggedIn ? InicioWidget() : BienvenidosWidget(),
         ),
         FFRoute(
-          name: LoginWidget.routeName,
-          path: LoginWidget.routePath,
-          builder: (context, params) => LoginWidget(),
-        ),
-        FFRoute(
-          name: InicioWidget.routeName,
-          path: InicioWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => InicioWidget(),
-        ),
-        FFRoute(
           name: BienvenidosWidget.routeName,
           path: BienvenidosWidget.routePath,
           builder: (context, params) => BienvenidosWidget(),
+        ),
+        FFRoute(
+          name: EditarEventoWidget.routeName,
+          path: EditarEventoWidget.routePath,
+          requireAuth: true,
+          asyncParams: {
+            'eventoDoc': getDoc(['evento'], EventoRecord.fromSnapshot),
+          },
+          builder: (context, params) => EditarEventoWidget(
+            eventoDoc: params.getParam(
+              'eventoDoc',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: MisPedidosWidget.routeName,
+          path: MisPedidosWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => MisPedidosWidget(),
+        ),
+        FFRoute(
+          name: PagoWidget.routeName,
+          path: PagoWidget.routePath,
+          requireAuth: true,
+          asyncParams: {
+            'productoDoc': getDoc(['producto'], ProductoRecord.fromSnapshot),
+          },
+          builder: (context, params) => PagoWidget(
+            productoDoc: params.getParam(
+              'productoDoc',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: TiendaWidget.routeName,
+          path: TiendaWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => TiendaWidget(),
+        ),
+        FFRoute(
+          name: AdminProductosWidget.routeName,
+          path: AdminProductosWidget.routePath,
+          builder: (context, params) => AdminProductosWidget(),
+        ),
+        FFRoute(
+          name: EditarProductoWidget.routeName,
+          path: EditarProductoWidget.routePath,
+          asyncParams: {
+            'productoDoc': getDoc(['producto'], ProductoRecord.fromSnapshot),
+          },
+          builder: (context, params) => EditarProductoWidget(
+            productoDoc: params.getParam(
+              'productoDoc',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: LoginWidget.routeName,
+          path: LoginWidget.routePath,
+          builder: (context, params) => LoginWidget(),
         ),
         FFRoute(
           name: AdminEventosWidget.routeName,
@@ -122,20 +174,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: EditarEventoWidget.routeName,
-          path: EditarEventoWidget.routePath,
-          requireAuth: true,
-          asyncParams: {
-            'eventoDoc': getDoc(['evento'], EventoRecord.fromSnapshot),
-          },
-          builder: (context, params) => EditarEventoWidget(
-            eventoDoc: params.getParam(
-              'eventoDoc',
-              ParamType.Document,
-            ),
-          ),
-        ),
-        FFRoute(
           name: EventosListaWidget.routeName,
           path: EventosListaWidget.routePath,
           requireAuth: true,
@@ -148,28 +186,41 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => PanelAdminWidget(),
         ),
         FFRoute(
-          name: AdminProductosWidget.routeName,
-          path: AdminProductosWidget.routePath,
-          builder: (context, params) => AdminProductosWidget(),
+          name: InicioWidget.routeName,
+          path: InicioWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => InicioWidget(),
         ),
         FFRoute(
-          name: EditarProductoWidget.routeName,
-          path: EditarProductoWidget.routePath,
+          name: PagoWebViewWidget.routeName,
+          path: PagoWebViewWidget.routePath,
           asyncParams: {
             'productoDoc': getDoc(['producto'], ProductoRecord.fromSnapshot),
           },
-          builder: (context, params) => EditarProductoWidget(
+          builder: (context, params) => PagoWebViewWidget(
+            paypalOrderId: params.getParam(
+              'paypalOrderId',
+              ParamType.String,
+            ),
             productoDoc: params.getParam(
               'productoDoc',
               ParamType.Document,
             ),
+            productoRef: params.getParam(
+              'productoRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['producto'],
+            ),
+            productoNombre: params.getParam(
+              'productoNombre',
+              ParamType.String,
+            ),
+            productoTotal: params.getParam(
+              'productoTotal',
+              ParamType.double,
+            ),
           ),
-        ),
-        FFRoute(
-          name: TiendaWidget.routeName,
-          path: TiendaWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => TiendaWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

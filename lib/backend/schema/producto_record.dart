@@ -30,22 +30,22 @@ class ProductoRecord extends FirestoreRecord {
   double get precio => _precio ?? 0.0;
   bool hasPrecio() => _precio != null;
 
-  // "disponible" field.
-  bool? _disponible;
-  bool get disponible => _disponible ?? false;
-  bool hasDisponible() => _disponible != null;
-
   // "imagen" field.
   String? _imagen;
   String get imagen => _imagen ?? '';
   bool hasImagen() => _imagen != null;
 
+  // "disponible" field.
+  bool? _disponible;
+  bool get disponible => _disponible ?? false;
+  bool hasDisponible() => _disponible != null;
+
   void _initializeFields() {
     _nombre = snapshotData['nombre'] as String?;
     _descripcion = snapshotData['descripcion'] as String?;
     _precio = castToType<double>(snapshotData['precio']);
-    _disponible = snapshotData['disponible'] as bool?;
     _imagen = snapshotData['imagen'] as String?;
+    _disponible = snapshotData['disponible'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -85,16 +85,16 @@ Map<String, dynamic> createProductoRecordData({
   String? nombre,
   String? descripcion,
   double? precio,
-  bool? disponible,
   String? imagen,
+  bool? disponible,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'nombre': nombre,
       'descripcion': descripcion,
       'precio': precio,
-      'disponible': disponible,
       'imagen': imagen,
+      'disponible': disponible,
     }.withoutNulls,
   );
 
@@ -109,13 +109,13 @@ class ProductoRecordDocumentEquality implements Equality<ProductoRecord> {
     return e1?.nombre == e2?.nombre &&
         e1?.descripcion == e2?.descripcion &&
         e1?.precio == e2?.precio &&
-        e1?.disponible == e2?.disponible &&
-        e1?.imagen == e2?.imagen;
+        e1?.imagen == e2?.imagen &&
+        e1?.disponible == e2?.disponible;
   }
 
   @override
   int hash(ProductoRecord? e) => const ListEquality()
-      .hash([e?.nombre, e?.descripcion, e?.precio, e?.disponible, e?.imagen]);
+      .hash([e?.nombre, e?.descripcion, e?.precio, e?.imagen, e?.disponible]);
 
   @override
   bool isValidKey(Object? o) => o is ProductoRecord;
