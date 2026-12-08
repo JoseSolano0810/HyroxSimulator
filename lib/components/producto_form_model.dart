@@ -1,8 +1,13 @@
+import '/backend/api_requests/api_calls.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'producto_form_widget.dart' show ProductoFormWidget;
 import 'package:flutter/material.dart';
 
 class ProductoFormModel extends FlutterFlowModel<ProductoFormWidget> {
+  ///  Local state fields for this component.
+
+  String? imagenUrl;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for txtNombreProducto widget.
@@ -20,11 +25,12 @@ class ProductoFormModel extends FlutterFlowModel<ProductoFormWidget> {
   TextEditingController? txtDescripcionProductoTextController;
   String? Function(BuildContext, String?)?
       txtDescripcionProductoTextControllerValidator;
-  // State field(s) for txtImagenProducto widget.
-  FocusNode? txtImagenProductoFocusNode;
-  TextEditingController? txtImagenProductoTextController;
-  String? Function(BuildContext, String?)?
-      txtImagenProductoTextControllerValidator;
+  bool isDataUploading_archivoSubido = false;
+  FFUploadedFile uploadedLocalFile_archivoSubido =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
+  // Stores action output result for [Backend Call - API (SubirImagen)] action in Subirimagen widget.
+  ApiCallResponse? apiResult0o8;
   // State field(s) for switchDisponible widget.
   bool? switchDisponibleValue;
 
@@ -41,8 +47,5 @@ class ProductoFormModel extends FlutterFlowModel<ProductoFormWidget> {
 
     txtDescripcionProductoFocusNode?.dispose();
     txtDescripcionProductoTextController?.dispose();
-
-    txtImagenProductoFocusNode?.dispose();
-    txtImagenProductoTextController?.dispose();
   }
 }

@@ -1,8 +1,10 @@
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/upload_data.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'producto_form_model.dart';
@@ -42,9 +44,6 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
 
     _model.txtDescripcionProductoTextController ??= TextEditingController();
     _model.txtDescripcionProductoFocusNode ??= FocusNode();
-
-    _model.txtImagenProductoTextController ??= TextEditingController();
-    _model.txtImagenProductoFocusNode ??= FocusNode();
 
     _model.switchDisponibleValue = false;
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -329,94 +328,100 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                   .asValidator(context),
             ),
           ),
-          Container(
-            width: MediaQuery.sizeOf(context).width * 1.0,
-            child: TextFormField(
-              controller: _model.txtImagenProductoTextController,
-              focusNode: _model.txtImagenProductoFocusNode,
-              autofocus: false,
-              enabled: true,
-              obscureText: false,
-              decoration: InputDecoration(
-                isDense: true,
-                labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
+          Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: (FFMainAxisAlignment.spaceAround).flutterValue,
+            children: [
+              Text(
+                'Imagen:',
+                style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.inter(
                         fontWeight:
-                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                            FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                         fontStyle:
-                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                       ),
                       letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                hintText: 'URL de la imagen (JPG/PNG)',
-                hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
-                        fontWeight:
-                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                      ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedErrorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                filled: true,
-                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
-              ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    font: GoogleFonts.inter(
                       fontWeight:
                           FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                       fontStyle:
                           FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                     ),
-                    letterSpacing: 0.0,
-                    fontWeight:
-                        FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                  ),
-              maxLines: null,
-              keyboardType: (FFKeyboardType.url).flutterValue,
-              cursorColor: FlutterFlowTheme.of(context).primaryText,
-              enableInteractiveSelection: true,
-              validator: _model.txtImagenProductoTextControllerValidator
-                  .asValidator(context),
-            ),
+              ),
+              FFButtonWidget(
+                onPressed: () async {
+                  final selectedFiles = await selectFiles(
+                    multiFile: false,
+                  );
+                  if (selectedFiles != null) {
+                    safeSetState(
+                        () => _model.isDataUploading_archivoSubido = true);
+                    var selectedUploadedFiles = <FFUploadedFile>[];
+
+                    try {
+                      selectedUploadedFiles = selectedFiles
+                          .map((m) => FFUploadedFile(
+                                name: m.storagePath.split('/').last,
+                                bytes: m.bytes,
+                                originalFilename: m.originalFilename,
+                              ))
+                          .toList();
+                    } finally {
+                      _model.isDataUploading_archivoSubido = false;
+                    }
+                    if (selectedUploadedFiles.length == selectedFiles.length) {
+                      safeSetState(() {
+                        _model.uploadedLocalFile_archivoSubido =
+                            selectedUploadedFiles.first;
+                      });
+                    } else {
+                      safeSetState(() {});
+                      return;
+                    }
+                  }
+
+                  _model.apiResult0o8 = await SubirImagenCall.call(
+                    archivo: _model.uploadedLocalFile_archivoSubido,
+                  );
+
+                  if ((_model.apiResult0o8?.succeeded ?? true)) {
+                    _model.imagenUrl = getJsonField(
+                      (_model.apiResult0o8?.jsonBody ?? ''),
+                      r'''$.secure_url''',
+                    ).toString();
+                    safeSetState(() {});
+                  }
+
+                  safeSetState(() {});
+                },
+                text: 'Subir aquí',
+                options: FFButtonOptions(
+                  width: MediaQuery.sizeOf(context).width * 0.4,
+                  height: 40.0,
+                  padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                  iconPadding:
+                      EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                  color: FlutterFlowTheme.of(context).primary,
+                  textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+                        font: GoogleFonts.interTight(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .titleSmall
+                              .fontWeight,
+                          fontStyle:
+                              FlutterFlowTheme.of(context).titleSmall.fontStyle,
+                        ),
+                        color: Colors.white,
+                        letterSpacing: 0.0,
+                        fontWeight:
+                            FlutterFlowTheme.of(context).titleSmall.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).titleSmall.fontStyle,
+                      ),
+                  elevation: 0.0,
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+              ),
+            ],
           ),
           Row(
             mainAxisSize: MainAxisSize.max,
@@ -462,7 +467,7 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                     precio: double.tryParse(
                         _model.txtPrecioProductoTextController.text),
                     disponible: _model.switchDisponibleValue,
-                    imagen: _model.txtImagenProductoTextController.text,
+                    imagen: _model.imagenUrl,
                   ));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -487,7 +492,7 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                         precio: double.tryParse(
                             _model.txtPrecioProductoTextController.text),
                         disponible: _model.switchDisponibleValue,
-                        imagen: _model.txtImagenProductoTextController.text,
+                        imagen: _model.imagenUrl,
                       ));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -506,7 +511,6 @@ class _ProductoFormWidgetState extends State<ProductoFormWidget> {
                     _model.txtNombreProductoTextController?.clear();
                     _model.txtDescripcionProductoTextController?.clear();
                     _model.txtPrecioProductoTextController?.clear();
-                    _model.txtImagenProductoTextController?.clear();
                   });
                 }
               } else {

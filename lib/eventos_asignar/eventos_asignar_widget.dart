@@ -98,7 +98,10 @@ class _EventosAsignarWidgetState extends State<EventosAsignarWidget> {
               Padding(
                 padding: EdgeInsets.all(16.0),
                 child: StreamBuilder<List<EventoRecord>>(
-                  stream: queryEventoRecord(),
+                  stream: queryEventoRecord(
+                    queryBuilder: (eventoRecord) =>
+                        eventoRecord.orderBy('dia_evento', descending: true),
+                  ),
                   builder: (context, snapshot) {
                     // Customize what your widget looks like when it's loading.
                     if (!snapshot.hasData) {

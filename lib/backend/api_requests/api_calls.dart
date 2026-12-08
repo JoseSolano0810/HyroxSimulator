@@ -120,6 +120,35 @@ class PayPalCaptureOrderCall {
   }
 }
 
+class SubirImagenCall {
+  static Future<ApiCallResponse> call({
+    FFUploadedFile? archivo,
+  }) async {
+    return ApiManager.instance.makeApiCall(
+      callName: 'SubirImagen',
+      apiUrl: 'https://api.cloudinary.com/v1_1/mvih8y01/auto/upload',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {
+        'file': archivo,
+        'upload_preset': "archivos",
+      },
+      bodyType: BodyType.MULTIPART,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  static dynamic url(dynamic response) => getJsonField(
+        response,
+        r'''$.secure_url''',
+      );
+}
+
 class ApiPagingParams {
   int nextPageNumber = 0;
   int numItems = 0;

@@ -7,6 +7,8 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart'
+    as smooth_page_indicator;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -124,7 +126,7 @@ class _InicioWidgetState extends State<InicioWidget> {
                             ].divide(SizedBox(width: 8.0)),
                           ),
                           Text(
-                            'Tu próxima carrera',
+                            '¡Bienvenido!',
                             style: FlutterFlowTheme.of(context)
                                 .headlineSmall
                                 .override(
@@ -208,76 +210,117 @@ class _InicioWidgetState extends State<InicioWidget> {
                                       );
                                     },
                                     child: Container(
-                                      child: StreamBuilder<List<EventoRecord>>(
-                                        stream: queryEventoRecord(
-                                          queryBuilder: (eventoRecord) =>
-                                              eventoRecord.orderBy('dia_evento',
-                                                  descending: true),
-                                          singleRecord: true,
+                                      decoration: BoxDecoration(),
+                                      child: Visibility(
+                                        visible:
+                                            containerEventoRecord!.diaEvento! >=
+                                                getCurrentTimestamp,
+                                        child: wrapWithModel(
+                                          model: _model.eventoFilaModel,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: EventoFilaWidget(
+                                            eventoDoc: _model.proximo,
+                                          ),
                                         ),
-                                        builder: (context, snapshot) {
-                                          // Customize what your widget looks like when it's loading.
-                                          if (!snapshot.hasData) {
-                                            return Center(
-                                              child: SizedBox(
-                                                width: 50.0,
-                                                height: 50.0,
-                                                child:
-                                                    CircularProgressIndicator(
-                                                  valueColor:
-                                                      AlwaysStoppedAnimation<
-                                                          Color>(
-                                                    FlutterFlowTheme.of(context)
-                                                        .primary,
-                                                  ),
-                                                ),
-                                              ),
-                                            );
-                                          }
-                                          List<EventoRecord>
-                                              eventoFilaEventoRecordList =
-                                              snapshot.data!;
-                                          final eventoFilaEventoRecord =
-                                              eventoFilaEventoRecordList
-                                                      .isNotEmpty
-                                                  ? eventoFilaEventoRecordList
-                                                      .first
-                                                  : null;
-
-                                          return InkWell(
-                                            splashColor: Colors.transparent,
-                                            focusColor: Colors.transparent,
-                                            hoverColor: Colors.transparent,
-                                            highlightColor: Colors.transparent,
-                                            onTap: () async {
-                                              context.pushNamed(
-                                                DetalleEventoWidget.routeName,
-                                                queryParameters: {
-                                                  'eventoDoc': serializeParam(
-                                                    eventoFilaEventoRecord,
-                                                    ParamType.Document,
-                                                  ),
-                                                }.withoutNulls,
-                                                extra: <String, dynamic>{
-                                                  'eventoDoc':
-                                                      eventoFilaEventoRecord,
-                                                },
-                                              );
-                                            },
-                                            child: wrapWithModel(
-                                              model: _model.eventoFilaModel,
-                                              updateCallback: () =>
-                                                  safeSetState(() {}),
-                                              child: EventoFilaWidget(
-                                                eventoDoc: _model.proximo,
-                                              ),
-                                            ),
-                                          );
-                                        },
                                       ),
                                     ),
                                   );
                                 },
+                              ),
+                              Container(
+                                height: 200.0,
+                                child: Container(
+                                  width: double.infinity,
+                                  height: 200.0,
+                                  child: Stack(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 0.0, 0.0, 40.0),
+                                        child: PageView(
+                                          controller: _model
+                                                  .pageViewController ??=
+                                              PageController(initialPage: 0),
+                                          scrollDirection: Axis.horizontal,
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                              child: Image.network(
+                                                'https://res.cloudinary.com/mvih8y01/image/upload/f_auto/q_auto/Kettle.jpg',
+                                                width: 175.1,
+                                                height: 200.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                              child: Image.network(
+                                                'https://res.cloudinary.com/mvih8y01/image/upload/f_auto/q_auto/Lunges.jpg',
+                                                width: 200.0,
+                                                height: 200.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                              child: Image.network(
+                                                'https://res.cloudinary.com/mvih8y01/image/upload/f_png/q_auto/f_auto/q_auto/Hyrox_Race.png',
+                                                width: 200.0,
+                                                height: 200.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(0.0, 1.0),
+                                        child: Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 16.0),
+                                          child: smooth_page_indicator
+                                              .SmoothPageIndicator(
+                                            controller: _model
+                                                    .pageViewController ??=
+                                                PageController(initialPage: 0),
+                                            count: 3,
+                                            axisDirection: Axis.horizontal,
+                                            onDotClicked: (i) async {
+                                              await _model.pageViewController!
+                                                  .animateToPage(
+                                                i,
+                                                duration:
+                                                    Duration(milliseconds: 500),
+                                                curve: Curves.ease,
+                                              );
+                                              safeSetState(() {});
+                                            },
+                                            effect: smooth_page_indicator
+                                                .SlideEffect(
+                                              spacing: 8.0,
+                                              radius: 8.0,
+                                              dotWidth: 8.0,
+                                              dotHeight: 8.0,
+                                              dotColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .accent1,
+                                              activeDotColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              paintStyle: PaintingStyle.fill,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ],
                           ),

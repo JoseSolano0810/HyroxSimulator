@@ -20,6 +20,14 @@ class InicioModel extends FlutterFlowModel<InicioWidget> {
   EventoRecord? siguiente;
   // Model for EventoFila.
   late EventoFilaModel eventoFilaModel;
+  // State field(s) for PageView widget.
+  PageController? pageViewController;
+
+  int get pageViewCurrentIndex => pageViewController != null &&
+          pageViewController!.hasClients &&
+          pageViewController!.page != null
+      ? pageViewController!.page!.round()
+      : 0;
 
   @override
   void initState(BuildContext context) {
