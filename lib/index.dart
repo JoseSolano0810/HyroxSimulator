@@ -15,3 +15,10 @@ export '/inicio/inicio_widget.dart' show InicioWidget;
 export '/pago_web_view/pago_web_view_widget.dart' show PagoWebViewWidget;
 export '/inscripcion_evento/inscripcion_evento_widget.dart'
     show InscripcionEventoWidget;
+export '/mis_eventos/mis_eventos_widget.dart' show MisEventosWidget;
+export '/mis_resultados/mis_resultados_widget.dart' show MisResultadosWidget;
+export '/eventos_asignar/eventos_asignar_widget.dart' show EventosAsignarWidget;
+export '/info_hyrox/info_hyrox_widget.dart' show InfoHyroxWidget;
+export '/atletas_evento/atletas_evento_widget.dart' show AtletasEventoWidget;
+export '/resultados_atletas/resultados_atletas_widget.dart'
+    show ResultadosAtletasWidget;

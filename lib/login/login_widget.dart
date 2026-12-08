@@ -9,6 +9,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'login_model.dart';
 export 'login_model.dart';
 
@@ -737,26 +738,29 @@ class _LoginWidgetState extends State<LoginWidget>
                                                           ),
                                                         );
                                                       } else {
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              'Primero ingresa tu correo en el campo de Email arriba.',
-                                                              style: GoogleFonts
-                                                                  .roboto(
-                                                                color: Color(
-                                                                    0x00000000),
-                                                                fontSize: 14.0,
+                                                        await showDialog(
+                                                          context: context,
+                                                          builder:
+                                                              (alertDialogContext) {
+                                                            return WebViewAware(
+                                                              child:
+                                                                  AlertDialog(
+                                                                title: Text(
+                                                                    'Falta tu correo'),
+                                                                content: Text(
+                                                                    'Primero ingresa tu correo en el campo de Email arriba.'),
+                                                                actions: [
+                                                                  TextButton(
+                                                                    onPressed: () =>
+                                                                        Navigator.pop(
+                                                                            alertDialogContext),
+                                                                    child: Text(
+                                                                        'Error'),
+                                                                  ),
+                                                                ],
                                                               ),
-                                                            ),
-                                                            duration: Duration(
-                                                                milliseconds:
-                                                                    4000),
-                                                            backgroundColor:
-                                                                Color(
-                                                                    0xFFD32F2F),
-                                                          ),
+                                                            );
+                                                          },
                                                         );
                                                       }
                                                     },
@@ -1615,7 +1619,7 @@ class _LoginWidgetState extends State<LoginWidget>
                                                         GoRouter.of(context)
                                                             .prepareAuthEvent();
                                                         if (_model
-                                                                .nameCreateTextController
+                                                                .passwordCreateTextController
                                                                 .text !=
                                                             _model
                                                                 .passwordConfirmTextController
@@ -1640,7 +1644,7 @@ class _LoginWidgetState extends State<LoginWidget>
                                                               .emailAddressCreateTextController
                                                               .text,
                                                           _model
-                                                              .nameCreateTextController
+                                                              .passwordCreateTextController
                                                               .text,
                                                         );
                                                         if (user == null) {

@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'inscripcion_evento_model.dart';
@@ -608,7 +609,17 @@ class _InscripcionEventoWidgetState extends State<InscripcionEventoWidget> {
                                       _model.parejaInputTextController.text,
                                   categoria: _model.categoriaValue,
                                 ));
-                            context.safePop();
+
+                            context.pushNamed(
+                              EventosListaWidget.routeName,
+                              extra: <String, dynamic>{
+                                '__transition_info__': TransitionInfo(
+                                  hasTransition: true,
+                                  transitionType: PageTransitionType.fade,
+                                  duration: Duration(milliseconds: 0),
+                                ),
+                              },
+                            );
                           },
                           text: 'Inscribirse',
                           options: FFButtonOptions(

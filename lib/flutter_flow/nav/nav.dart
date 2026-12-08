@@ -235,6 +235,68 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               ParamType.Document,
             ),
           ),
+        ),
+        FFRoute(
+          name: MisEventosWidget.routeName,
+          path: MisEventosWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => MisEventosWidget(),
+        ),
+        FFRoute(
+          name: MisResultadosWidget.routeName,
+          path: MisResultadosWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => MisResultadosWidget(
+            eventoRef: params.getParam(
+              'eventoRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['evento'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: EventosAsignarWidget.routeName,
+          path: EventosAsignarWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => EventosAsignarWidget(),
+        ),
+        FFRoute(
+          name: InfoHyroxWidget.routeName,
+          path: InfoHyroxWidget.routePath,
+          builder: (context, params) => InfoHyroxWidget(),
+        ),
+        FFRoute(
+          name: AtletasEventoWidget.routeName,
+          path: AtletasEventoWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => AtletasEventoWidget(
+            eventoRef: params.getParam(
+              'eventoRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['evento'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: ResultadosAtletasWidget.routeName,
+          path: ResultadosAtletasWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => ResultadosAtletasWidget(
+            eventoRef: params.getParam(
+              'eventoRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['evento'],
+            ),
+            usuarioRef: params.getParam(
+              'usuarioRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['users'],
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

@@ -399,8 +399,17 @@ class _InicioWidgetState extends State<InicioWidget> {
                             (FFMainAxisAlignment.center).flutterValue,
                         children: [
                           FFButtonWidget(
-                            onPressed: () {
-                              print('ButtonResultados pressed ...');
+                            onPressed: () async {
+                              context.pushNamed(
+                                MisEventosWidget.routeName,
+                                extra: <String, dynamic>{
+                                  '__transition_info__': TransitionInfo(
+                                    hasTransition: true,
+                                    transitionType: PageTransitionType.fade,
+                                    duration: Duration(milliseconds: 0),
+                                  ),
+                                },
+                              );
                             },
                             text: 'Mis Resultados',
                             options: FFButtonOptions(
@@ -468,8 +477,8 @@ class _InicioWidgetState extends State<InicioWidget> {
                           padding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 20.0),
                           child: FFButtonWidget(
-                            onPressed: () {
-                              print('ButtonResultados pressed ...');
+                            onPressed: () async {
+                              context.pushNamed(InfoHyroxWidget.routeName);
                             },
                             text: 'Info HYROX',
                             options: FFButtonOptions(

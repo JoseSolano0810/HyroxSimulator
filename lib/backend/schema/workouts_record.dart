@@ -25,11 +25,6 @@ class WorkoutsRecord extends FirestoreRecord {
   DocumentReference? get usuarioRef => _usuarioRef;
   bool hasUsuarioRef() => _usuarioRef != null;
 
-  // "tiempo_total_carrera_ms" field.
-  int? _tiempoTotalCarreraMs;
-  int get tiempoTotalCarreraMs => _tiempoTotalCarreraMs ?? 0;
-  bool hasTiempoTotalCarreraMs() => _tiempoTotalCarreraMs != null;
-
   // "tiempo_ski_erg_ms" field.
   int? _tiempoSkiErgMs;
   int get tiempoSkiErgMs => _tiempoSkiErgMs ?? 0;
@@ -70,11 +65,6 @@ class WorkoutsRecord extends FirestoreRecord {
   int get tiempoWallBallsMs => _tiempoWallBallsMs ?? 0;
   bool hasTiempoWallBallsMs() => _tiempoWallBallsMs != null;
 
-  // "tiempo_total_hyrox_ms" field.
-  int? _tiempoTotalHyroxMs;
-  int get tiempoTotalHyroxMs => _tiempoTotalHyroxMs ?? 0;
-  bool hasTiempoTotalHyroxMs() => _tiempoTotalHyroxMs != null;
-
   // "tiempo_penalizacion_ms" field.
   int? _tiempoPenalizacionMs;
   int get tiempoPenalizacionMs => _tiempoPenalizacionMs ?? 0;
@@ -90,11 +80,49 @@ class WorkoutsRecord extends FirestoreRecord {
   int get tiempoFinalMs => _tiempoFinalMs ?? 0;
   bool hasTiempoFinalMs() => _tiempoFinalMs != null;
 
+  // "tiempo_run1_ms" field.
+  int? _tiempoRun1Ms;
+  int get tiempoRun1Ms => _tiempoRun1Ms ?? 0;
+  bool hasTiempoRun1Ms() => _tiempoRun1Ms != null;
+
+  // "tiempo_run2_ms" field.
+  int? _tiempoRun2Ms;
+  int get tiempoRun2Ms => _tiempoRun2Ms ?? 0;
+  bool hasTiempoRun2Ms() => _tiempoRun2Ms != null;
+
+  // "tiempo_run3_ms" field.
+  int? _tiempoRun3Ms;
+  int get tiempoRun3Ms => _tiempoRun3Ms ?? 0;
+  bool hasTiempoRun3Ms() => _tiempoRun3Ms != null;
+
+  // "tiempo_run4_ms" field.
+  int? _tiempoRun4Ms;
+  int get tiempoRun4Ms => _tiempoRun4Ms ?? 0;
+  bool hasTiempoRun4Ms() => _tiempoRun4Ms != null;
+
+  // "tiempo_run5_ms" field.
+  int? _tiempoRun5Ms;
+  int get tiempoRun5Ms => _tiempoRun5Ms ?? 0;
+  bool hasTiempoRun5Ms() => _tiempoRun5Ms != null;
+
+  // "tiempo_run6_ms" field.
+  int? _tiempoRun6Ms;
+  int get tiempoRun6Ms => _tiempoRun6Ms ?? 0;
+  bool hasTiempoRun6Ms() => _tiempoRun6Ms != null;
+
+  // "tiempo_run7_ms" field.
+  int? _tiempoRun7Ms;
+  int get tiempoRun7Ms => _tiempoRun7Ms ?? 0;
+  bool hasTiempoRun7Ms() => _tiempoRun7Ms != null;
+
+  // "tiempo_run8_ms" field.
+  int? _tiempoRun8Ms;
+  int get tiempoRun8Ms => _tiempoRun8Ms ?? 0;
+  bool hasTiempoRun8Ms() => _tiempoRun8Ms != null;
+
   void _initializeFields() {
     _eventoRef = snapshotData['evento_ref'] as DocumentReference?;
     _usuarioRef = snapshotData['usuario_ref'] as DocumentReference?;
-    _tiempoTotalCarreraMs =
-        castToType<int>(snapshotData['tiempo_total_carrera_ms']);
     _tiempoSkiErgMs = castToType<int>(snapshotData['tiempo_ski_erg_ms']);
     _tiempoSledPushMs = castToType<int>(snapshotData['tiempo_sled_push_ms']);
     _tiempoSledPullMs = castToType<int>(snapshotData['tiempo_sled_pull_ms']);
@@ -105,13 +133,19 @@ class WorkoutsRecord extends FirestoreRecord {
         castToType<int>(snapshotData['tiempo_farmers_carry_ms']);
     _tiempoLungesMs = castToType<int>(snapshotData['tiempo_lunges_ms']);
     _tiempoWallBallsMs = castToType<int>(snapshotData['tiempo_wall_balls_ms']);
-    _tiempoTotalHyroxMs =
-        castToType<int>(snapshotData['tiempo_total_hyrox_ms']);
     _tiempoPenalizacionMs =
         castToType<int>(snapshotData['tiempo_penalizacion_ms']);
     _descripcionPenalizacion =
         snapshotData['descripcion_penalizacion'] as String?;
     _tiempoFinalMs = castToType<int>(snapshotData['tiempo_final_ms']);
+    _tiempoRun1Ms = castToType<int>(snapshotData['tiempo_run1_ms']);
+    _tiempoRun2Ms = castToType<int>(snapshotData['tiempo_run2_ms']);
+    _tiempoRun3Ms = castToType<int>(snapshotData['tiempo_run3_ms']);
+    _tiempoRun4Ms = castToType<int>(snapshotData['tiempo_run4_ms']);
+    _tiempoRun5Ms = castToType<int>(snapshotData['tiempo_run5_ms']);
+    _tiempoRun6Ms = castToType<int>(snapshotData['tiempo_run6_ms']);
+    _tiempoRun7Ms = castToType<int>(snapshotData['tiempo_run7_ms']);
+    _tiempoRun8Ms = castToType<int>(snapshotData['tiempo_run8_ms']);
   }
 
   static CollectionReference get collection =>
@@ -150,7 +184,6 @@ class WorkoutsRecord extends FirestoreRecord {
 Map<String, dynamic> createWorkoutsRecordData({
   DocumentReference? eventoRef,
   DocumentReference? usuarioRef,
-  int? tiempoTotalCarreraMs,
   int? tiempoSkiErgMs,
   int? tiempoSledPushMs,
   int? tiempoSledPullMs,
@@ -159,16 +192,22 @@ Map<String, dynamic> createWorkoutsRecordData({
   int? tiempoFarmersCarryMs,
   int? tiempoLungesMs,
   int? tiempoWallBallsMs,
-  int? tiempoTotalHyroxMs,
   int? tiempoPenalizacionMs,
   String? descripcionPenalizacion,
   int? tiempoFinalMs,
+  int? tiempoRun1Ms,
+  int? tiempoRun2Ms,
+  int? tiempoRun3Ms,
+  int? tiempoRun4Ms,
+  int? tiempoRun5Ms,
+  int? tiempoRun6Ms,
+  int? tiempoRun7Ms,
+  int? tiempoRun8Ms,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'evento_ref': eventoRef,
       'usuario_ref': usuarioRef,
-      'tiempo_total_carrera_ms': tiempoTotalCarreraMs,
       'tiempo_ski_erg_ms': tiempoSkiErgMs,
       'tiempo_sled_push_ms': tiempoSledPushMs,
       'tiempo_sled_pull_ms': tiempoSledPullMs,
@@ -177,10 +216,17 @@ Map<String, dynamic> createWorkoutsRecordData({
       'tiempo_farmers_carry_ms': tiempoFarmersCarryMs,
       'tiempo_lunges_ms': tiempoLungesMs,
       'tiempo_wall_balls_ms': tiempoWallBallsMs,
-      'tiempo_total_hyrox_ms': tiempoTotalHyroxMs,
       'tiempo_penalizacion_ms': tiempoPenalizacionMs,
       'descripcion_penalizacion': descripcionPenalizacion,
       'tiempo_final_ms': tiempoFinalMs,
+      'tiempo_run1_ms': tiempoRun1Ms,
+      'tiempo_run2_ms': tiempoRun2Ms,
+      'tiempo_run3_ms': tiempoRun3Ms,
+      'tiempo_run4_ms': tiempoRun4Ms,
+      'tiempo_run5_ms': tiempoRun5Ms,
+      'tiempo_run6_ms': tiempoRun6Ms,
+      'tiempo_run7_ms': tiempoRun7Ms,
+      'tiempo_run8_ms': tiempoRun8Ms,
     }.withoutNulls,
   );
 
@@ -194,7 +240,6 @@ class WorkoutsRecordDocumentEquality implements Equality<WorkoutsRecord> {
   bool equals(WorkoutsRecord? e1, WorkoutsRecord? e2) {
     return e1?.eventoRef == e2?.eventoRef &&
         e1?.usuarioRef == e2?.usuarioRef &&
-        e1?.tiempoTotalCarreraMs == e2?.tiempoTotalCarreraMs &&
         e1?.tiempoSkiErgMs == e2?.tiempoSkiErgMs &&
         e1?.tiempoSledPushMs == e2?.tiempoSledPushMs &&
         e1?.tiempoSledPullMs == e2?.tiempoSledPullMs &&
@@ -203,17 +248,23 @@ class WorkoutsRecordDocumentEquality implements Equality<WorkoutsRecord> {
         e1?.tiempoFarmersCarryMs == e2?.tiempoFarmersCarryMs &&
         e1?.tiempoLungesMs == e2?.tiempoLungesMs &&
         e1?.tiempoWallBallsMs == e2?.tiempoWallBallsMs &&
-        e1?.tiempoTotalHyroxMs == e2?.tiempoTotalHyroxMs &&
         e1?.tiempoPenalizacionMs == e2?.tiempoPenalizacionMs &&
         e1?.descripcionPenalizacion == e2?.descripcionPenalizacion &&
-        e1?.tiempoFinalMs == e2?.tiempoFinalMs;
+        e1?.tiempoFinalMs == e2?.tiempoFinalMs &&
+        e1?.tiempoRun1Ms == e2?.tiempoRun1Ms &&
+        e1?.tiempoRun2Ms == e2?.tiempoRun2Ms &&
+        e1?.tiempoRun3Ms == e2?.tiempoRun3Ms &&
+        e1?.tiempoRun4Ms == e2?.tiempoRun4Ms &&
+        e1?.tiempoRun5Ms == e2?.tiempoRun5Ms &&
+        e1?.tiempoRun6Ms == e2?.tiempoRun6Ms &&
+        e1?.tiempoRun7Ms == e2?.tiempoRun7Ms &&
+        e1?.tiempoRun8Ms == e2?.tiempoRun8Ms;
   }
 
   @override
   int hash(WorkoutsRecord? e) => const ListEquality().hash([
         e?.eventoRef,
         e?.usuarioRef,
-        e?.tiempoTotalCarreraMs,
         e?.tiempoSkiErgMs,
         e?.tiempoSledPushMs,
         e?.tiempoSledPullMs,
@@ -222,10 +273,17 @@ class WorkoutsRecordDocumentEquality implements Equality<WorkoutsRecord> {
         e?.tiempoFarmersCarryMs,
         e?.tiempoLungesMs,
         e?.tiempoWallBallsMs,
-        e?.tiempoTotalHyroxMs,
         e?.tiempoPenalizacionMs,
         e?.descripcionPenalizacion,
-        e?.tiempoFinalMs
+        e?.tiempoFinalMs,
+        e?.tiempoRun1Ms,
+        e?.tiempoRun2Ms,
+        e?.tiempoRun3Ms,
+        e?.tiempoRun4Ms,
+        e?.tiempoRun5Ms,
+        e?.tiempoRun6Ms,
+        e?.tiempoRun7Ms,
+        e?.tiempoRun8Ms
       ]);
 
   @override

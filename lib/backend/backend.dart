@@ -12,6 +12,7 @@ import 'schema/workouts_record.dart';
 import 'schema/producto_record.dart';
 import 'schema/config_record.dart';
 import 'schema/pedido_record.dart';
+import 'schema/reglamentos_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -27,6 +28,7 @@ export 'schema/workouts_record.dart';
 export 'schema/producto_record.dart';
 export 'schema/config_record.dart';
 export 'schema/pedido_record.dart';
+export 'schema/reglamentos_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -282,6 +284,43 @@ Future<List<PedidoRecord>> queryPedidoRecordOnce({
     queryCollectionOnce(
       PedidoRecord.collection,
       PedidoRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ReglamentosRecords (as a Stream and as a Future).
+Future<int> queryReglamentosRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ReglamentosRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ReglamentosRecord>> queryReglamentosRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ReglamentosRecord.collection,
+      ReglamentosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ReglamentosRecord>> queryReglamentosRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ReglamentosRecord.collection,
+      ReglamentosRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
