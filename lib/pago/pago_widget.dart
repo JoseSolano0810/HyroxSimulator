@@ -1000,7 +1000,28 @@ class _PagoWidgetState extends State<PagoWidget> {
                             fecha: getCurrentTimestamp,
                             estado: 'Completado',
                             numeroPedido: functions.generarNumeroPedido(),
+                            usuarioNombre: currentUserDisplayName,
                           ));
+                      await showDialog(
+                        context: context,
+                        builder: (alertDialogContext) {
+                          return WebViewAware(
+                            child: AlertDialog(
+                              title: Text('¡Todo listo!'),
+                              content: Text('Tu pago se a procesado'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(alertDialogContext),
+                                  child: Text('Ok'),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+
+                      context.pushNamed(TiendaWidget.routeName);
                     },
                     text: 'Pagar con tarjeta',
                     options: FFButtonOptions(

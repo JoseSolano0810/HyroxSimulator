@@ -297,6 +297,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               collectionNamePath: ['users'],
             ),
           ),
+        ),
+        FFRoute(
+          name: AtletasPedidosWidget.routeName,
+          path: AtletasPedidosWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => AtletasPedidosWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

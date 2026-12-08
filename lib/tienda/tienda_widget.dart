@@ -388,8 +388,17 @@ class _TiendaWidgetState extends State<TiendaWidget> {
               Align(
                 alignment: AlignmentDirectional(-0.04, -0.88),
                 child: FFButtonWidget(
-                  onPressed: () {
-                    print('Button pressed ...');
+                  onPressed: () async {
+                    context.pushNamed(
+                      MisPedidosWidget.routeName,
+                      extra: <String, dynamic>{
+                        '__transition_info__': TransitionInfo(
+                          hasTransition: true,
+                          transitionType: PageTransitionType.fade,
+                          duration: Duration(milliseconds: 0),
+                        ),
+                      },
+                    );
                   },
                   text: 'Historial de compras',
                   options: FFButtonOptions(

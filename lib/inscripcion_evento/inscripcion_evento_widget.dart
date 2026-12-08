@@ -10,6 +10,7 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'inscripcion_evento_model.dart';
 export 'inscripcion_evento_model.dart';
 
@@ -609,6 +610,25 @@ class _InscripcionEventoWidgetState extends State<InscripcionEventoWidget> {
                                       _model.parejaInputTextController.text,
                                   categoria: _model.categoriaValue,
                                 ));
+                            await showDialog(
+                              context: context,
+                              builder: (alertDialogContext) {
+                                return WebViewAware(
+                                  child: AlertDialog(
+                                    title: Text('¡Todo listo!'),
+                                    content: Text(
+                                        'Tun inscripción a sido completada'),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(alertDialogContext),
+                                        child: Text('Ok'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
 
                             context.pushNamed(
                               EventosListaWidget.routeName,

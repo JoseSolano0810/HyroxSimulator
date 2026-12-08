@@ -51,6 +51,11 @@ class PedidoRecord extends FirestoreRecord {
   String get numeroPedido => _numeroPedido ?? '';
   bool hasNumeroPedido() => _numeroPedido != null;
 
+  // "usuario_nombre" field.
+  String? _usuarioNombre;
+  String get usuarioNombre => _usuarioNombre ?? '';
+  bool hasUsuarioNombre() => _usuarioNombre != null;
+
   void _initializeFields() {
     _usuarioRef = snapshotData['usuario_ref'] as DocumentReference?;
     _productoRef = snapshotData['producto_ref'] as DocumentReference?;
@@ -59,6 +64,7 @@ class PedidoRecord extends FirestoreRecord {
     _fecha = snapshotData['fecha'] as DateTime?;
     _estado = snapshotData['estado'] as String?;
     _numeroPedido = snapshotData['numero_pedido'] as String?;
+    _usuarioNombre = snapshotData['usuario_nombre'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -101,6 +107,7 @@ Map<String, dynamic> createPedidoRecordData({
   DateTime? fecha,
   String? estado,
   String? numeroPedido,
+  String? usuarioNombre,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -111,6 +118,7 @@ Map<String, dynamic> createPedidoRecordData({
       'fecha': fecha,
       'estado': estado,
       'numero_pedido': numeroPedido,
+      'usuario_nombre': usuarioNombre,
     }.withoutNulls,
   );
 
@@ -128,7 +136,8 @@ class PedidoRecordDocumentEquality implements Equality<PedidoRecord> {
         e1?.total == e2?.total &&
         e1?.fecha == e2?.fecha &&
         e1?.estado == e2?.estado &&
-        e1?.numeroPedido == e2?.numeroPedido;
+        e1?.numeroPedido == e2?.numeroPedido &&
+        e1?.usuarioNombre == e2?.usuarioNombre;
   }
 
   @override
@@ -139,7 +148,8 @@ class PedidoRecordDocumentEquality implements Equality<PedidoRecord> {
         e?.total,
         e?.fecha,
         e?.estado,
-        e?.numeroPedido
+        e?.numeroPedido,
+        e?.usuarioNombre
       ]);
 
   @override
