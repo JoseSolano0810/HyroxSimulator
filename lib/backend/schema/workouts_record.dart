@@ -120,6 +120,21 @@ class WorkoutsRecord extends FirestoreRecord {
   int get tiempoRun8Ms => _tiempoRun8Ms ?? 0;
   bool hasTiempoRun8Ms() => _tiempoRun8Ms != null;
 
+  // "nombre_atleta" field.
+  String? _nombreAtleta;
+  String get nombreAtleta => _nombreAtleta ?? '';
+  bool hasNombreAtleta() => _nombreAtleta != null;
+
+  // "nombre_pareja" field.
+  String? _nombrePareja;
+  String get nombrePareja => _nombrePareja ?? '';
+  bool hasNombrePareja() => _nombrePareja != null;
+
+  // "categoria" field.
+  String? _categoria;
+  String get categoria => _categoria ?? '';
+  bool hasCategoria() => _categoria != null;
+
   void _initializeFields() {
     _eventoRef = snapshotData['evento_ref'] as DocumentReference?;
     _usuarioRef = snapshotData['usuario_ref'] as DocumentReference?;
@@ -146,6 +161,9 @@ class WorkoutsRecord extends FirestoreRecord {
     _tiempoRun6Ms = castToType<int>(snapshotData['tiempo_run6_ms']);
     _tiempoRun7Ms = castToType<int>(snapshotData['tiempo_run7_ms']);
     _tiempoRun8Ms = castToType<int>(snapshotData['tiempo_run8_ms']);
+    _nombreAtleta = snapshotData['nombre_atleta'] as String?;
+    _nombrePareja = snapshotData['nombre_pareja'] as String?;
+    _categoria = snapshotData['categoria'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -203,6 +221,9 @@ Map<String, dynamic> createWorkoutsRecordData({
   int? tiempoRun6Ms,
   int? tiempoRun7Ms,
   int? tiempoRun8Ms,
+  String? nombreAtleta,
+  String? nombrePareja,
+  String? categoria,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -227,6 +248,9 @@ Map<String, dynamic> createWorkoutsRecordData({
       'tiempo_run6_ms': tiempoRun6Ms,
       'tiempo_run7_ms': tiempoRun7Ms,
       'tiempo_run8_ms': tiempoRun8Ms,
+      'nombre_atleta': nombreAtleta,
+      'nombre_pareja': nombrePareja,
+      'categoria': categoria,
     }.withoutNulls,
   );
 
@@ -258,7 +282,10 @@ class WorkoutsRecordDocumentEquality implements Equality<WorkoutsRecord> {
         e1?.tiempoRun5Ms == e2?.tiempoRun5Ms &&
         e1?.tiempoRun6Ms == e2?.tiempoRun6Ms &&
         e1?.tiempoRun7Ms == e2?.tiempoRun7Ms &&
-        e1?.tiempoRun8Ms == e2?.tiempoRun8Ms;
+        e1?.tiempoRun8Ms == e2?.tiempoRun8Ms &&
+        e1?.nombreAtleta == e2?.nombreAtleta &&
+        e1?.nombrePareja == e2?.nombrePareja &&
+        e1?.categoria == e2?.categoria;
   }
 
   @override
@@ -283,7 +310,10 @@ class WorkoutsRecordDocumentEquality implements Equality<WorkoutsRecord> {
         e?.tiempoRun5Ms,
         e?.tiempoRun6Ms,
         e?.tiempoRun7Ms,
-        e?.tiempoRun8Ms
+        e?.tiempoRun8Ms,
+        e?.nombreAtleta,
+        e?.nombrePareja,
+        e?.categoria
       ]);
 
   @override

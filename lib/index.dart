@@ -23,3 +23,4 @@ export '/atletas_evento/atletas_evento_widget.dart' show AtletasEventoWidget;
 export '/resultados_atletas/resultados_atletas_widget.dart'
     show ResultadosAtletasWidget;
 export '/atletas_pedidos/atletas_pedidos_widget.dart' show AtletasPedidosWidget;
+export '/top_resultados/top_resultados_widget.dart' show TopResultadosWidget;

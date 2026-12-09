@@ -303,6 +303,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           path: AtletasPedidosWidget.routePath,
           requireAuth: true,
           builder: (context, params) => AtletasPedidosWidget(),
+        ),
+        FFRoute(
+          name: TopResultadosWidget.routeName,
+          path: TopResultadosWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => TopResultadosWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
